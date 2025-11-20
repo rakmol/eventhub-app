@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eventhub-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eventhub-frontend
+  template:
+    metadata:
+      labels:
+        app: eventhub-backend
+    spec:
+      containers:
+        - name: eventhub-frontend
+          image: roobobo/eventhub-frontend:v2
+          ports:
+            - containerPort: 3000
+          env:
+            - name: MONGO_URL
+              value: "mongodb://eventhub-mongo:27017/eventhub"
